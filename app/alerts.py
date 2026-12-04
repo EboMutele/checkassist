@@ -242,7 +242,7 @@ def payment(payment_id):
         emails, phones = recipients("payment")
         if not emails and not phones:
             return None
-        from .billing import balance, plan_by_id
+        from .billing import balance, plan_paid_for
         p = query("SELECT p.*, u.name, u.email, u.phone FROM payments p LEFT JOIN users u ON u.id = p.user_id"
                   " WHERE p.id = ? AND p.status = 'paid'", (payment_id,), one=True)
         if p is None:
@@ -251,7 +251,7 @@ def payment(payment_id):
         major = Decimal(p["amount"]) / 100
         amount = (pricing.money(major, p["currency"]) if p["currency"] in pricing.CURRENCIES
                   else f"{p['currency']} {major:,.2f}")
-        plan = plan_by_id(p["plan_id"], p["currency"]) or plan_by_id(p["plan_id"])
+        plan = plan_paid_for(p["plan_id"], p["currency"])
         if p["kind"] == "renewal":
             what = "a monthly plan renewal"
         elif plan is None:

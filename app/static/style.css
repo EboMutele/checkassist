@@ -820,8 +820,8 @@ table.queue { width: 100%; border-collapse: collapse; background: var(--paper); 
   .rates tr + tr { border-top: 1px solid var(--rule); }
   .rates th, .rates td { padding: 0 !important; border: 0 !important; }
   .rates th { grid-column: 1 / -1; }
-  .rate-monthly { box-shadow: inset 3px 0 0 var(--red); padding-left: 12px !important; }
-  .rate-monthly th { box-shadow: none; }
+  .rate-monthly, .rate-best { box-shadow: inset 3px 0 0 var(--red); padding-left: 12px !important; }
+  .rate-monthly th, .rate-best th { box-shadow: none; }
   .rate-unit { text-align: right; }
   .rate-action { grid-column: 1 / -1; margin-top: 10px; }
   .rate-action .btn { width: 100%; }

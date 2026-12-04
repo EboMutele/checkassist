@@ -174,7 +174,7 @@ def test_copy_follows_review_minutes(live, app, client):
 
 def test_service_pages_quote_live_prices(live, client):
     html = client.get("/dissertation-review").get_data(as_text=True)
-    assert "a 25,000-word dissertation uses 3 checks, or $12 with a 10-check pack" in html
+    assert "a 25,000-word dissertation uses 3 checks, or $15 with a 10-check pack" in html
     assert f"{pricing.money(pricing.PLANS[0].price)} a check" in html
 
 

@@ -222,6 +222,13 @@ def plan_by_id(plan_id, currency=pricing.CURRENCY_CODE):
     return next((p for p in pricing.plans(currency) if p.id == plan_id), None)
 
 
+def plan_paid_for(plan_id, currency=pricing.CURRENCY_CODE):
+    """The plan behind a payment, even one that is no longer on sale: prices change, and a customer can start
+    checkout before a change and pay after it. Only its checks, kind and name are used: the amount was already
+    checked against the payment row, not against today's price."""
+    return plan_by_id(plan_id, currency) or plan_by_id(plan_id) or pricing.CATALOG.get(plan_id)
+
+
 def monthly_plan(currency=pricing.CURRENCY_CODE):
     return next((p for p in pricing.plans(currency) if p.kind == "monthly"), None)
 
@@ -335,7 +342,7 @@ def fulfill(reference, tx):
         log.error("Payment %s: Paystack says %s %s, expected %s %s; not granting",
                   reference, tx.get("amount"), tx.get("currency"), pay["amount"], pay["currency"])
         return False
-    plan = plan_by_id(pay["plan_id"], pay["currency"])
+    plan = plan_paid_for(pay["plan_id"], pay["currency"])
     _immediate(conn)
     try:
         cur = conn.execute(
@@ -560,7 +567,7 @@ def callback():
             return redirect(url_for("billing.page"))
         fulfill(reference, tx)
         pay = query("SELECT * FROM payments WHERE id = ?", (pay["id"],), one=True)
-    plan = plan_by_id(pay["plan_id"], pay["currency"]) or plan_by_id(pay["plan_id"])
+    plan = plan_paid_for(pay["plan_id"], pay["currency"])
     if pay["status"] == "paid":
         flash(f"Payment received. {plan.name} added: you now have {balance(g.user['id'])} checks.", "success")
     elif pay["status"] == "failed":
