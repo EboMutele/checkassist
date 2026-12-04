@@ -165,20 +165,20 @@ def test_alerts_go_out_on_a_background_thread(app, alice, users):
 def test_payment_alerts_once_however_paystack_tells_us(pay_app, nia, fake):
     set_alerts(pay_app)
     ref = _checkout(nia, "pack10")
-    fake.paid(ref, 3999)
+    fake.paid(ref, 4999)
     nia.get(f"/billing/callback?reference={ref}")             # the customer comes back
     nia.get(f"/billing/callback?reference={ref}")             # and refreshes
     _webhook(pay_app, "charge.success", fake.transactions[ref])  # Paystack's webhook too
     _webhook(pay_app, "charge.success", fake.transactions[ref])  # and its retry
     box = pay_app.config["MAIL_OUTBOX"]
     (mail,) = to(box, "owner@example.com")
-    assert mail["subject"] == "Payment received: $39.99 from Nia Kamau"
+    assert mail["subject"] == "Payment received: $49.99 from Nia Kamau"
     assert "Nia just paid for a 10-check pack. They now have 10 checks." in mail["body"]
     assert "Paid with: card" in mail["body"] and f"Paystack reference: {ref}" in mail["body"]
     assert "nia@example.com" in mail["body"] and "https://checkassist.test/admin/payments" in mail["body"]
     assert len(to(box, "partner@example.com")) == 1
     (text,) = pay_app.config["SMS_OUTBOX"]
-    assert text["message"] == ("NerdAccess: Payment $39.99 from Nia Kamau for a 10-check pack (card). "
+    assert text["message"] == ("NerdAccess: Payment $49.99 from Nia Kamau for a 10-check pack (card). "
                                "https://checkassist.test/admin/payments")
 
 
@@ -252,7 +252,7 @@ def test_each_event_goes_only_to_its_own_list(pay_app, nia, fake):
         alerts.save_recipients({"order": (["orders@example.com"], []), "payment": (["money@example.com"], []),
                                 "signup": (["people@example.com"], [])})
     ref = _checkout(nia, "pack10")
-    fake.paid(ref, 3999)
+    fake.paid(ref, 4999)
     _webhook(pay_app, "charge.success", fake.transactions[ref])
     assert [m["to"] for m in pay_app.config["MAIL_OUTBOX"]] == ["money@example.com"]
 

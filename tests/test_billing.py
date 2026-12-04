@@ -110,16 +110,16 @@ def _webhook(app, event, data, signature=None):
 def test_checkout_sends_the_right_amount_and_redirects_to_paystack(pay_app, nia, fake):
     ref = _checkout(nia, "pack10")
     call = fake.calls[-1]["payload"]
-    assert call["amount"] == 3999 and call["currency"] == "USD" and call["email"] == "nia@example.com"
+    assert call["amount"] == 4999 and call["currency"] == "USD" and call["email"] == "nia@example.com"
     assert call["reference"] == ref and call["callback_url"] == "https://checkassist.test/billing/callback"
     assert call["metadata"]["plan_id"] == "pack10" and "plan" not in call
     pay = _payment(pay_app, reference=ref)
-    assert pay["status"] == "pending" and pay["amount"] == 3999 and pay["user_id"] == nia.uid
+    assert pay["status"] == "pending" and pay["amount"] == 4999 and pay["user_id"] == nia.uid
 
 
 def test_callback_verifies_with_paystack_and_grants_once(pay_app, nia, fake):
     ref = _checkout(nia, "pack10")
-    fake.paid(ref, 3999)
+    fake.paid(ref, 4999)
     r = nia.get(f"/billing/callback?reference={ref}&trxref={ref}", follow_redirects=True)
     assert "Payment received" in r.get_data(as_text=True)
     assert _balance(pay_app, nia.uid) == 10
@@ -134,7 +134,7 @@ def test_wrong_amount_or_currency_grants_nothing(pay_app, nia, fake):
     fake.paid(ref, 100)            # someone tampered with the amount
     nia.get(f"/billing/callback?reference={ref}")
     ref2 = _checkout(nia, "pack20")
-    fake.paid(ref2, 6999, currency="NGN")
+    fake.paid(ref2, 8999, currency="NGN")
     nia.get(f"/billing/callback?reference={ref2}")
     assert _balance(pay_app, nia.uid) == 0
 
@@ -173,7 +173,7 @@ def test_without_keys_buying_is_off_but_admins_can_grant(client, users):
 
 def test_webhook_rejects_bad_signatures_and_needs_no_csrf(pay_app, nia, fake):
     ref = _checkout(nia, "pack10")
-    fake.paid(ref, 3999)
+    fake.paid(ref, 4999)
     assert _webhook(pay_app, "charge.success", fake.transactions[ref], signature="nope").status_code == 401
     assert _balance(pay_app, nia.uid) == 0
     assert _webhook(pay_app, "charge.success", fake.transactions[ref]).status_code == 200  # no CSRF token needed
@@ -182,13 +182,32 @@ def test_webhook_rejects_bad_signatures_and_needs_no_csrf(pay_app, nia, fake):
 
 def test_webhook_alone_completes_a_payment_if_the_customer_never_returns(pay_app, nia, fake):
     ref = _checkout(nia, "pack20")
-    fake.paid(ref, 6999)
+    fake.paid(ref, 8999)
     _webhook(pay_app, "charge.success", fake.transactions[ref])
     _webhook(pay_app, "charge.success", fake.transactions[ref])  # Paystack retries
     assert _balance(pay_app, nia.uid) == 20
 
 
 # ---- monthly plan ------------------------------------------------------------------------
+
+def test_a_checkout_started_before_a_price_change_still_completes(pay_app, nia, fake, monkeypatch):
+    """Prices change while someone is on Paystack's page: they pay what they were quoted and get what they chose,
+    even a pack that has since come off sale."""
+    from app import pricing
+    today = dict(pricing.PRICES["USD"])
+    monkeypatch.setitem(pricing.PRICES, "USD", {"single": "4.99", "pack10": "39.99", "pack20": "69.99", "pack80": "240"})
+    old_single, old_pack80 = _checkout(nia, "single"), _checkout(nia, "pack80")
+    monkeypatch.setitem(pricing.PRICES, "USD", today)           # the change goes live: no 80-check pack any more
+    assert billing.plan_by_id("pack80") is None and nia.post("/billing/checkout/pack80").status_code == 404
+    fake.paid(old_single, 499)                                  # the old price, as quoted at checkout
+    fake.paid(old_pack80, 24000)
+    r = nia.get(f"/billing/callback?reference={old_single}", follow_redirects=True)
+    assert "Payment received. Single check added" in r.get_data(as_text=True)
+    r = nia.get(f"/billing/callback?reference={old_pack80}", follow_redirects=True)
+    assert "Payment received. 80 checks added" in r.get_data(as_text=True)
+    _webhook(pay_app, "charge.success", fake.transactions[old_pack80])    # Paystack's webhook too: still only once
+    assert _balance(pay_app, nia.uid) == 81
+
 
 def _subscribe(pay_app, nia, fake):
     ref = _checkout(nia, "monthly")
@@ -284,7 +303,7 @@ def test_no_checks_no_upload_and_nothing_stored(pay_app, nia, fake, tmp_path):
 
 def test_long_documents_use_one_check_per_10000_words(pay_app, nia, fake):
     ref = _checkout(nia, "single")
-    fake.paid(ref, 499)
+    fake.paid(ref, 649)
     nia.get(f"/billing/callback?reference={ref}")
     r = upload(nia, content=_docx(15000), filename="dissertation.docx")
     assert r.status_code == 402 and "15,000 words, so it needs 2 checks" in r.get_data(as_text=True)

@@ -47,7 +47,7 @@ def test_local_prices_are_the_ones_you_set():
     assert [pricing.money(p.per_check, "KES") for p in kes] == [f"KSh{NBSP}199", f"KSh{NBSP}180", f"KSh{NBSP}170"]
     assert pricing.ladder_problems(kes) == []
     assert not pricing.has_monthly("KES") and not pricing.has_monthly("USD")
-    assert [p.id for p in pricing.PLANS] == ["single", "pack10", "pack20", "pack80"]  # public prices untouched
+    assert [p.id for p in pricing.PLANS] == ["single", "pack10", "pack20", "pack55"]  # public prices untouched
     assert pricing.best_value("KES").id == "pack10"
 
 
@@ -125,7 +125,7 @@ def test_local_prices_stay_on_the_local_side(kes_app):
         assert f"KSh{NBSP}199" in body and "$" not in body and "monthly" not in body.lower(), path
         assert "KSh" not in parse(resp).meta["description"], path
         assert "KSh" not in stranger.get(path).get_data(as_text=True), path
-    assert "$4.99" in parse(visitor.get("/essay-review")).meta["description"]
+    assert "$6.49" in parse(visitor.get("/essay-review")).meta["description"]
     graph = parse(stranger.get("/pricing")).jsonld[0]["@graph"]
     offers = next(n for n in graph if n["@type"] == "Service")["hasOfferCatalog"]["itemListElement"]
     assert {o["priceCurrency"] for o in offers} == {"USD"}
@@ -176,7 +176,7 @@ def test_local_accounts_cant_buy_public_plans(kes_app, fake):
 def test_public_accounts_cant_buy_local_packs(kes_app, nia, fake):
     assert nia.post("/billing/checkout/pack5").status_code == 404
     nia.post("/billing/checkout/single")
-    assert fake.calls[-1]["payload"]["amount"] == 499 and fake.calls[-1]["payload"]["currency"] == "USD"
+    assert fake.calls[-1]["payload"]["amount"] == 649 and fake.calls[-1]["payload"]["currency"] == "USD"
 
 
 def test_monthly_plan_command_is_usd_only(kes_app, fake):

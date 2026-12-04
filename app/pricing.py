@@ -21,7 +21,7 @@ CURRENCIES = {
 # KES is a local price list, well below the USD one (KSh 199 is about $1.55), for the clients you share
 # /local with. No monthly plan: renewals need a saved card, and local clients mostly pay by M-Pesa.
 PRICES = {
-    "USD": {"single": "4.99", "pack10": "39.99", "pack20": "69.99", "pack80": "240"},
+    "USD": {"single": "6.49", "pack10": "49.99", "pack20": "89.99", "pack55": "199"},
     "KES": {"single": "199", "pack5": "900", "pack10": "1700"},
 }
 WORDS_PER_CHECK = 10000     # one check covers a document up to this many words
@@ -56,6 +56,9 @@ CATALOG = {p.id: p for p in (
          f"Every draft of a term's essays. Use them within {PACK_VALID_MONTHS} months."),
     Plan("pack20", "20 checks", 20, Decimal(0), "pack",
          f"For a full year of coursework or applications. Use them within {PACK_VALID_MONTHS} months."),
+    Plan("pack55", "55 checks", 55, Decimal(0), "pack",
+         f"For tutors, writing centres and busy terms. Use them within {PACK_VALID_MONTHS} months."),
+    # No longer on sale (55 checks replaced it), kept so payments for it still resolve to 80 checks.
     Plan("pack80", "80 checks", 80, Decimal(0), "pack",
          f"For tutors, writing centres and busy terms. Use them within {PACK_VALID_MONTHS} months."),
     # Kept for later: the Paystack subscription code still handles it, but no price list offers it now.
@@ -78,7 +81,7 @@ PLANS = plans(CURRENCY_CODE)
 
 
 def money(amount: Decimal, currency=CURRENCY_CODE) -> str:
-    """$4.99, $240, KSh 5,200 (no .00 on whole amounts)."""
+    """$6.49, $199, KSh 5,200 (no .00 on whole amounts)."""
     symbol = CURRENCIES[currency][0]
     amount = Decimal(amount).quantize(CENT, ROUND_HALF_UP)
     if amount == amount.to_integral_value():
