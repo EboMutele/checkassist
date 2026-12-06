@@ -1,75 +1,75 @@
 {% extends "base.html" %}
-{% block title %}Human review for essays and applications{% endblock %}
+{% block title %}AI and plagiarism checker for essays and papers{% endblock %}
 {% block body_class %}landing{% endblock %}
 {% from "macros.html" import rate_card with context %}
 {% block content %}
 <section class="hero sheet" aria-labelledby="hero-title">
   <div class="hero-main">
-    <h1 id="hero-title">Check <span class="edit"><del aria-hidden="true">you're</del><ins>your</ins></span> paper before you hand it in.</h1>
-    <p class="lede">Get your plagiarism and AI report in minutes. Your document is handled securely, and it's never added to a plagiarism database or used to train AI. We'll also flag missing citations and weak arguments.</p>
+    <h1 id="hero-title">Check <span class="edit"><del aria-hidden="true" data-word="you're"></del><ins>your</ins></span> paper before you hand it in.</h1>
+    <p class="lede">Get your AI and plagiarism report in minutes, with the exact sentences and phrases flagged as AI-written highlighted in your document. It's never added to a plagiarism database or used to train AI. We'll also flag missing citations and weak arguments.</p>
 
     <a class="hero-upload" href="{{ url_for('auth.register') }}">
       <span class="hero-upload-box">
         <strong>Upload your paper</strong>
         <span>PDF or Word, up to {{ max_upload_mb }} MB</span>
       </span>
-      <span class="btn btn-primary">Get it read</span>
+      <span class="btn btn-primary">Get my report</span>
     </a>
-    <p class="hint">You'll create an account first, so only you can see your feedback.</p>
+    <p class="hint">You'll create an account first, so only you can see your report.</p>
 
     <ul class="promises">
-      {% if review_minutes %}<li>Notes back in about {{ review_minutes }} minutes</li>{% endif %}
-      <li>Read by a person, not software</li>
+      {% if review_minutes %}<li>Your report in about {{ review_minutes }} minutes</li>{% endif %}
+      <li>Every AI-flagged sentence highlighted</li>
       <li>Never added to any database</li>
-      <li>Only you and your reviewer can open it</li>
+      <li>Only you and our team can open it</li>
     </ul>
   </div>
 
-  <aside class="hero-margin" aria-label="Example reviewer notes">
+  <aside class="hero-margin" aria-label="Example notes from a report">
     <p class="margin-label">Example notes</p>
-    <p class="hand-note">Lead with this. It's your strongest line.<small>On your opening</small></p>
-    <p class="hand-note">Which historians? Name one and cite them.<small>On page 2</small></p>
-    <p class="hand-note hand-sign">Dana, your reviewer</p>
+    <p class="hand-note">These two sentences are what pushed your AI score up.<small>Page 1, paragraph 2</small></p>
+    <p class="hand-note">This definition matches a textbook word for word. Quote it and cite it.<small>Page 3</small></p>
+    <p class="hand-note">Most of your similarity is your reference list. That's fine.<small>On the report</small></p>
   </aside>
 </section>
 
 <section class="getback" aria-labelledby="getback-title">
   <div class="getback-copy">
     <h2 id="getback-title">What you get back</h2>
-    <p>A short report that tells you what to fix first, and your own file with every edit marked. Each flag comes with the reason and the fix.</p>
+    <p>An AI and plagiarism report that shows exactly what was flagged, and your own file with every flag marked. Each one comes with the reason and the fix.</p>
     <ul class="checklist">
-      <li>Claims that need a source, and how to cite them</li>
-      <li>Where your argument holds and where it slips</li>
-      <li>Line edits for clarity, grammar and tone</li>
-      <li>Formatting checked against the style you name</li>
+      <li>Your AI score, with the exact sentences and phrases flagged as AI-written highlighted</li>
+      <li>Your similarity score, with every matching source listed</li>
+      <li>Quotes and paraphrases that need a citation, and how to cite them</li>
+      <li>A short note on which flags matter and which don't</li>
     </ul>
   </div>
 
   <figure class="report sheet">
     <figcaption class="report-head">
-      <span class="report-title">Review report</span>
+      <span class="report-title">AI and plagiarism report</span>
       <span class="muted small">Example: history essay, 1,940 words</span>
     </figcaption>
     <dl class="report-rows">
+      <div class="report-row">
+        <dt>AI writing</dt>
+        <dd><span class="pill pill-bad">2 passages flagged</span></dd>
+        <dd class="report-why">Both in your introduction. Each flagged sentence is highlighted in your copy.</dd>
+      </div>
+      <div class="report-row">
+        <dt>Similarity</dt>
+        <dd><span class="pill pill-warn">14% match</span></dd>
+        <dd class="report-why">Mostly your reference list and two quotes, which is fine. One paraphrase stays too close to its source.</dd>
+      </div>
       <div class="report-row">
         <dt>Citations</dt>
         <dd><span class="pill pill-bad">3 need a source</span></dd>
         <dd class="report-why">Claims on pages 2 and 4 rest on “historians agree” with no reference.</dd>
       </div>
-      <div class="report-row">
-        <dt>Argument</dt>
-        <dd><span class="pill pill-good">Holds together</span></dd>
-        <dd class="report-why">Your thesis is clear, but it arrives in paragraph two. Lead with it.</dd>
-      </div>
-      <div class="report-row">
-        <dt>Clarity</dt>
-        <dd><span class="pill pill-warn">12 line edits</span></dd>
-        <dd class="report-why">Mostly long sentences in the conclusion. All marked in your copy.</dd>
-      </div>
     </dl>
     <blockquote class="report-excerpt">
-      <p>…once order was threatened, <mark>historians agree that the middle classes abandoned the workers</mark> and the coalition split.</p>
-      <p class="hand-note hand-inline">Which historians? Cite at least one.</p>
+      <p>…<mark>In today’s rapidly evolving world, the revolutions of 1848 serve as a pivotal reminder</mark> that coalitions rarely survive their first victory.</p>
+      <p class="hand-note hand-inline">Flagged as likely AI-written.</p>
     </blockquote>
   </figure>
 </section>
@@ -82,19 +82,19 @@
       <p>{{ allowed_label }}, up to {{ max_upload_mb }} MB. Tell us what you want checked and any word limit or citation style.</p>
     </li>
     <li>
-      <h3>A reviewer reads all of it</h3>
-      <p>Follow progress from your dashboard. If something's unclear, your reviewer asks you there.</p>
+      <h3>We check every sentence</h3>
+      <p>Your document goes through an AI detector and a plagiarism checker. Follow progress from your dashboard; if anything's unclear, we ask you there.</p>
     </li>
     <li>
-      <h3>Get your notes and marked-up copy</h3>
-      <p>{% if review_minutes %}Usually within {{ review_minutes|minutes }}. {% endif %}We text and email you the moment they're ready. Reply to your reviewer if anything needs explaining.</p>
+      <h3>Get your report and marked-up copy</h3>
+      <p>{% if review_minutes %}Usually within {{ review_minutes|minutes }}. {% endif %}{% if config.SMS_PROVIDER %}We text and email you{% else %}We email you{% endif %} the moment it's ready. Questions about your report are free.</p>
     </li>
   </ol>
 </section>
 
 <section class="services" aria-labelledby="services-title">
   <h2 id="services-title">What we check</h2>
-  <p class="services-intro">One check covers all of it. Pick the page that matches your document to see what your reviewer looks for.</p>
+  <p class="services-intro">One check covers all of it. Pick the page that matches your document to see what we look for.</p>
   <ul class="service-links">
     {% for s in services %}
       <li><a class="service-link sheet" href="{{ url_for(s.endpoint) }}"><strong>{{ s.label }}</strong><span>{{ s.summary }}</span></a></li>
@@ -115,20 +115,20 @@
   <h2 id="faq-title">Questions</h2>
   <div class="faq-list">
     <details>
-      <summary>Who reads my paper?</summary>
-      <p>A reviewer on our team reads the whole document, start to finish. Your notes are written by that person, not generated.</p>
+      <summary>What does the AI report show?</summary>
+      <p>Your AI score, plus the exact sentences and phrases a detector flagged as likely AI-written, highlighted in your own document. The plagiarism report lists every matching source, so you can see what needs quoting or citing.</p>
     </details>
     <details>
       <summary>Is my paper private?</summary>
-      <p>Your file is stored privately so your reviewer can read it. It's never added to any database, never shared, and never used to train AI. Only you and our review team can open it.</p>
+      <p>Your file is stored privately in your account so we can prepare your report. It's never added to any database, never shared, and never used to train AI. Only you and our team can open it.</p>
     </details>
     <details>
-      <summary>Will you rewrite it for me?</summary>
-      <p>No. Your reviewer shows you what to change and why, and you make the changes. The work stays yours.</p>
+      <summary>Is an AI score proof that I used AI?</summary>
+      <p>No. Detectors give probabilities, and they do flag human writing. The highlights show you exactly which passages a detector reacts to, so you can check them before you submit. <a href="{{ url_for('seo.ai_detection') }}">What to do if you're flagged</a>.</p>
     </details>
     <details>
-      <summary>How long does a review take?</summary>
-      <p>{% if review_minutes %}About {{ review_minutes|minutes }} from upload for most papers. A timer on your document shows how long it's been, and {% else %}Papers are reviewed in the order they arrive, and {% endif %}we text and email you as soon as your feedback is ready.</p>
+      <summary>How long does a report take?</summary>
+      <p>{% if review_minutes %}About {{ review_minutes|minutes }} from upload for most papers. A timer on your document shows how long it's been, and {% else %}Papers are checked in the order they arrive, and {% endif %}{% if config.SMS_PROVIDER %}we text and email you{% else %}we email you{% endif %} as soon as your report is ready.</p>
     </details>
     <details>
       <summary>What can I upload?</summary>

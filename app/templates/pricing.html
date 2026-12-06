@@ -8,7 +8,7 @@
 {% set best = plans|selectattr('best')|first %}
 <header class="pricing-head">
   <h1>Pricing</h1>
-  <p class="lede">Pay for one check at a time, or save with a pack. Every check is read by a person, start to finish.</p>
+  <p class="lede">Pay for one check at a time, or save with a pack. Every check includes an AI and plagiarism report, with flagged sentences highlighted.</p>
 </header>
 
 {{ rate_card(plans) }}
@@ -16,14 +16,14 @@
 <section class="pricing-explain" aria-labelledby="what-title">
   <div>
     <h2 id="what-title">What counts as a check</h2>
-    <p>One check is one document of up to {{ '{:,}'.format(words_per_check) }} words, about 40 double-spaced pages. You get written notes and a marked-up copy back.</p>
+    <p>One check is one document of up to {{ '{:,}'.format(words_per_check) }} words, about 40 double-spaced pages. You get an AI and plagiarism report, written notes and a marked-up copy back.</p>
     <p>Longer documents use one more check for each extra {{ '{:,}'.format(words_per_check) }} words. A {{ '{:,}'.format(example_words) }}-word dissertation uses {{ example_checks }} checks.</p>
   </div>
   <dl class="pricing-facts">
     <div><dt>Packs</dt><dd>Use your checks any time in the next {{ pack_months }} months.</dd></div>
     {% if monthly %}<div><dt>Monthly</dt><dd>{{ monthly.checks }} checks each month for {{ monthly.price }}. Anything unused carries over one month. Cancel anytime.</dd></div>{% endif %}
     {% if best and best.kind == 'pack' %}<div><dt>Best value</dt><dd>{{ best.checks }} checks for {{ best.price }}, {{ best.per_check }} a check. Paid once, no subscription.</dd></div>{% endif %}
-    <div><dt>Questions from your reviewer</dt><dd>Free. Replying to your reviewer never uses a check.</dd></div>
+    <div><dt>Questions about your report</dt><dd>Free. Asking about your report never uses a check.</dd></div>
   </dl>
 </section>
 

@@ -49,14 +49,14 @@ def _set_created(app, sid, minutes_ago):
 
 def test_homepage_promises_twenty_minutes(client):
     page = client.get("/").get_data(as_text=True)
-    assert "in about 20 minutes" in page and "Notes back in about 20 minutes" in page
+    assert "in about 20 minutes" in page and "Your report in about 20 minutes" in page
 
 
 def test_promise_can_be_switched_off(tmp_path):
     app = create_app({"TESTING": True, "SECRET_KEY": "t", "DATABASE": str(tmp_path / "d.sqlite3"),
                       "UPLOAD_DIR": str(tmp_path / "u"), "REVIEW_MINUTES": 0})
     page = app.test_client().get("/").get_data(as_text=True)
-    assert "20 minutes" not in page and "Notes back in" not in page
+    assert "20 minutes" not in page and "Your report in" not in page
 
 
 REMAINING_TIME_PHRASES = ["Expected by", "Expected in", " left<", " left ", "minutes left", "Almost there",
