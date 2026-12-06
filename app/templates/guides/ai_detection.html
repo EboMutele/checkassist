@@ -38,7 +38,7 @@
 
 <section aria-labelledby="us-title">
   <h2 id="us-title">Where we fit</h2>
-  <p>We can run an <a href="{{ url_for('seo.ai_detection_report') }}">AI detection report</a> on your document, so you see what a detector sees before you submit. Already flagged? Our <a href="{{ url_for('seo.flagged_work_review') }}">flagged work review</a> analyses each flagged passage and tells you what to fix. We don't rewrite work to change how it scores. A reviewer reads your own writing and shows you where it's unclear, generic or unsupported, and you make the changes. Clear reasoning, specific examples and properly cited sources make any piece of writing stronger. <a href="{{ url_for('seo.how_we_review') }}">How we review</a></p>
+  <p>We can run an <a href="{{ url_for('seo.ai_detection_report') }}">AI detection report</a> on your document, so you see what a detector sees before you submit. Already flagged? Our <a href="{{ url_for('seo.flagged_work_review') }}">flagged work review</a> analyses each flagged passage and tells you what to fix. We don't rewrite work to change how it scores. Your report highlights the passages a detector reacts to and shows you where your writing is unclear, generic or unsupported, and you make the changes. Clear reasoning, specific examples and properly cited sources make any piece of writing stronger. <a href="{{ url_for('seo.how_we_review') }}">How we review</a></p>
 </section>
 {% endblock %}
 
@@ -61,5 +61,5 @@
 </details>
 {% endblock %}
 
-{% block closing %}Get a person's eyes on your own writing.{% endblock %}
+{% block closing %}See what a detector sees before your marker does.{% endblock %}
 {% block note %}Turnitin is a trademark of Turnitin, LLC. {{ app_name }} isn't affiliated with Turnitin. Study: Liang et al., “GPT detectors are biased against non-native English writers”, Patterns, 2023.{% endblock %}

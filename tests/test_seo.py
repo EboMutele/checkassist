@@ -266,3 +266,21 @@ def test_flagged_work_review_offers_feedback_not_a_rewrite(live, client):
     page = client.get("/flagged-work-review").get_data(as_text=True)
     assert "Will you rewrite the flagged parts for me?" in page and "<p>No. We show you what was flagged" in page
     assert "/flagged-work-review" in client.get("/").get_data(as_text=True)  # listed under What we check
+
+
+def test_homepage_heading_reads_as_plain_text(client):
+    """The crossed-out "you're" is drawn by CSS, so search engines and screen readers get "Check your paper"."""
+    page = client.get("/").get_data(as_text=True)
+    h1 = re.search(r"<h1[^>]*>(.*?)</h1>", page, re.S).group(1)
+    assert re.sub(r"<[^>]+>", "", h1).split() == ["Check", "your", "paper", "before", "you", "hand", "it", "in."]
+
+
+def test_public_pages_sell_ai_and_plagiarism_reports(client):
+    """Positioning: every public page leads with the AI and plagiarism report, not a human reviewer."""
+    from app import seo
+    for p in seo.PAGES:
+        page = client.get(p.path).get_data(as_text=True)
+        for phrase in ("real person", "Read by a person", "not software", "your reviewer", "Your reviewer"):
+            assert phrase not in page, (p.path, phrase)
+    home = client.get("/").get_data(as_text=True)
+    assert "AI and plagiarism checker for essays and papers" in home and "Every AI-flagged sentence highlighted" in home

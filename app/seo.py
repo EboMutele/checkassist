@@ -42,61 +42,61 @@ class Page:
 
 PAGES = (
     Page("portal.index", "/",
-         "Check your paper before you hand it in",
-         "Upload your essay, report or application for a plagiarism and AI report{soon}, with missing "
-         "citations and weak arguments flagged. {price} a check.",
-         "2026-11-11"),
+         "AI and plagiarism checker for essays and papers",
+         "Upload your essay or paper for an AI and plagiarism report{soon}, with the exact sentences flagged "
+         "as AI-written highlighted. {price} a check.",
+         "2026-12-06"),
     Page("portal.pricing_page", "/pricing",
-         "Pricing: {price} a check, from {lowest} on a plan",
-         "One check covers a document up to {words} words, read in full by a person: {plan_list}.",
-         "2026-11-07", label="Pricing"),
+         "Pricing: {price} a check, from {lowest} with a pack",
+         "One check covers a document up to {words} words, with an AI and plagiarism report: {plan_list}.",
+         "2026-12-06", label="Pricing"),
     Page("seo.ai_detection_report", "/ai-detection-report",
-         "AI detection and plagiarism reports",
-         "See what an AI detector and a plagiarism checker make of your document before you submit: an AI "
-         "score and a similarity report, explained{soon}.",
-         "2026-11-11", "services/ai_detection_report.html", "AI detection reports",
-         "An AI score and a similarity report, explained.", "AI content detection"),
+         "AI checker for essays: see every flagged sentence",
+         "See exactly which sentences an AI detector flags in your essay, highlighted, plus a plagiarism "
+         "report with every matching source{soon}. {price} a check.",
+         "2026-12-06", "services/ai_detection_report.html", "AI and plagiarism reports",
+         "Your AI score, with every flagged sentence highlighted.", "AI content detection"),
     Page("seo.flagged_work_review", "/flagged-work-review",
          "Flagged by an AI detector? Get it reviewed",
-         "Every passage an AI detector or plagiarism checker flagged, analysed by a reviewer, with "
-         "professional feedback on what to fix{soon}.",
-         "2026-11-11", "services/flagged_work_review.html", "Flagged work review",
+         "Every passage an AI detector or plagiarism checker flagged, analysed one by one, with "
+         "feedback on what each flag means and what to fix{soon}.",
+         "2026-12-06", "services/flagged_work_review.html", "Flagged work review",
          "Every flagged passage analysed, with feedback on what to fix.", "Academic writing feedback"),
     Page("seo.essay_review", "/essay-review",
-         "Essay review by a real person",
-         "Get your essay read by a real reviewer before you submit: notes on your argument, evidence and "
-         "clarity, plus a marked-up copy{soon}. {price} a check.",
-         "2026-11-07", "services/essay_review.html", "Essay review",
-         "Argument, structure, evidence and every sentence.", "Essay review"),
+         "Essay checker: AI, plagiarism and citations",
+         "An AI and plagiarism report on your essay with flagged sentences highlighted, plus notes on "
+         "argument, evidence and clarity{soon}. {price} a check.",
+         "2026-12-06", "services/essay_review.html", "Essay checker",
+         "AI, plagiarism, argument, evidence and every sentence.", "Essay review"),
     Page("seo.proofreading", "/proofreading",
-         "Fast proofreading by a real person",
-         "Proofreading for essays, reports and applications by a person, not software. Grammar, spelling, "
-         "punctuation and clarity marked in your own file{soon}.",
-         "2026-11-07", "services/proofreading.html", "Proofreading",
+         "Proofreading for essays and papers",
+         "Grammar, spelling, punctuation and clarity marked in your own essay, report or application{soon}, "
+         "with an AI and plagiarism report included.",
+         "2026-12-06", "services/proofreading.html", "Proofreading",
          "Grammar, spelling, punctuation and clarity, marked in your file.", "Proofreading"),
     Page("seo.citation_check", "/citation-check",
-         "Citation check for APA, MLA and Harvard",
-         "A reviewer checks that every claim that needs a source has one, and that your in-text citations "
-         "match your reference list in APA, MLA, Harvard or Chicago.",
-         "2026-11-11", "services/citation_check.html", "Citation check",
+         "Citation and reference checker: APA, MLA, Harvard",
+         "Check that every claim that needs a source has one, and that your in-text citations match your "
+         "reference list in APA, MLA, Harvard or Chicago.",
+         "2026-12-06", "services/citation_check.html", "Citation and reference check",
          "Claims that need a source, and references that don't match.", "Citation checking"),
     Page("seo.dissertation_review", "/dissertation-review",
          "Dissertation and thesis chapter review",
-         "Send a chapter, a research proposal or a full draft. A reviewer reads every page for structure, "
-         "argument, citations and clarity. One check covers {words} words.",
-         "2026-11-07", "services/dissertation_review.html", "Dissertations and theses",
+         "Send a chapter, a proposal or a full draft for an AI and plagiarism report, with notes on "
+         "structure, argument, citations and clarity. One check covers {words} words.",
+         "2026-12-06", "services/dissertation_review.html", "Dissertations and theses",
          "Chapters, proposals and full drafts, read start to finish.", "Dissertation review"),
     Page("seo.personal_statement_review", "/personal-statement-review",
-         "Personal statement review by a real person",
-         "Your personal statement, scholarship essay or cover letter, read by a real person. Notes on your "
-         "story, structure and every line{soon}.",
-         "2026-11-07", "services/personal_statement_review.html", "Personal statements",
+         "Personal statement checker for UCAS and college",
+         "Check your personal statement or scholarship essay: an AI and plagiarism report, plus notes on "
+         "your story, structure and every line{soon}.",
+         "2026-12-06", "services/personal_statement_review.html", "Personal statements",
          "Applications, scholarship essays and cover letters.", "Personal statement review"),
     Page("seo.how_we_review", "/how-we-review",
-         "How we review, and what we won't do",
-         "What a reviewer checks in every document, what we never do (like rewriting your work for you), and "
-         "how we keep your files private.",
-         "2026-11-11", "how_we_review.html", "How we review"),
+         "How our checks work, and what we won't do",
+         "What every check covers, from the AI and plagiarism report to your notes, what we never do with "
+         "your work, and how we keep your files private.",
+         "2026-12-06", "how_we_review.html", "How it works"),
     # Guides: honest answers to what students search for around Turnitin, AI detectors and Chegg.
     # They say plainly what this site does (reports, and a person's notes on what's behind them) and
     # won't do (rewrite work to get past a detector). Keep it that way: pages that promise more get found
@@ -105,17 +105,17 @@ PAGES = (
          "Turnitin similarity score: what it means",
          "What a Turnitin similarity score does and doesn't tell your marker, why matches happen, and how to "
          "fix the citation problems behind them before you submit.",
-         "2026-11-11", "guides/turnitin_similarity_score.html", "Turnitin scores explained", guide=True),
+         "2026-12-06", "guides/turnitin_similarity_score.html", "Turnitin scores explained", guide=True),
     Page("seo.ai_detection", "/ai-detection",
          "Flagged by an AI detector? What to do next",
          "AI detectors give probabilities, not proof, and they do flag human writing. How to show your work "
          "is yours, what to do if flagged, and why humanizers backfire.",
-         "2026-11-11", "guides/ai_detection.html", "AI detectors and your work", guide=True),
+         "2026-12-06", "guides/ai_detection.html", "AI detectors and your work", guide=True),
     Page("seo.chegg_alternative", "/chegg-alternative",
          "A Chegg alternative for essay feedback",
-         "Chegg is built for homework help and automated writing checks. If you want a real person to read "
-         "your essay and tell you what to fix, here's how we compare.",
-         "2026-11-08", "guides/chegg_alternative.html", "Chegg alternative", guide=True),
+         "Chegg is built for homework help. Want an AI and plagiarism report on your own essay, with the "
+         "flagged sentences highlighted? Here's how we compare.",
+         "2026-12-06", "guides/chegg_alternative.html", "Chegg alternative", guide=True),
 )
 BY_ENDPOINT = {p.endpoint: p for p in PAGES}
 SERVICES = tuple(p for p in PAGES if p.service)

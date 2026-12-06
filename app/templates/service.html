@@ -11,17 +11,17 @@
       <p class="lede">{% block lede %}{% endblock %}</p>
       <p class="service-cta">
         <a class="btn btn-primary" href="{{ upload_url() }}">{% block cta %}Upload your document{% endblock %}</a>
-        <span class="muted">{{ single_price }} a check, up to {{ '{:,}'.format(words_per_check) }} words. Read by a person.</span>
+        <span class="muted">{{ single_price }} a check, up to {{ '{:,}'.format(words_per_check) }} words, AI and plagiarism report included.</span>
       </p>
     </div>
-    <aside class="hero-margin" aria-label="Example reviewer notes">
+    <aside class="hero-margin" aria-label="Example notes from a report">
       <p class="margin-label">Example notes</p>
       {% block notes %}{% endblock %}
     </aside>
   </header>
 
   <section class="service-section" aria-labelledby="checks-title">
-    <h2 id="checks-title">{% block checks_title %}What your reviewer checks{% endblock %}</h2>
+    <h2 id="checks-title">{% block checks_title %}What we check{% endblock %}</h2>
     <dl class="check-list">{% block checks %}{% endblock %}</dl>
   </section>
 
@@ -30,10 +30,11 @@
   <section class="service-section service-return" aria-labelledby="return-title">
     <h2 id="return-title">What you get back</h2>
     <ul class="checklist">
+      <li>An AI and plagiarism report, with every AI-flagged sentence highlighted</li>
       <li>Short notes that put the most important fix first</li>
       <li>Your own file, marked up line by line</li>
       <li>{% if config.SMS_PROVIDER %}A text and an email{% else %}An email{% endif %} when it's ready{% if review_minutes %}, usually about {{ review_minutes|minutes }} after you upload{% endif %}</li>
-      <li>The chance to ask your reviewer about any note, free</li>
+      <li>Answers to any question about your report, free</li>
     </ul>
   </section>
 

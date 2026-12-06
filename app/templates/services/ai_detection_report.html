@@ -1,6 +1,6 @@
 {% extends "service.html" %}
-{% block h1 %}AI detection and plagiarism reports{% endblock %}
-{% block lede %}See what an AI detector and a plagiarism checker make of your document before your marker does. Get an AI score, a similarity report and a plain explanation of both{% if review_minutes %} in about {{ review_minutes|minutes }}{% endif %}.{% endblock %}
+{% block h1 %}AI checker for essays, with every flagged sentence highlighted{% endblock %}
+{% block lede %}See exactly which sentences and phrases an AI detector flags in your document, and how much of it matches other sources, before your marker does. Get an AI score, a similarity report and a plain explanation of both{% if review_minutes %} in about {{ review_minutes|minutes }}{% endif %}.{% endblock %}
 {% block cta %}Get my report{% endblock %}
 
 {% block notes %}
@@ -11,7 +11,7 @@
 
 {% block checks_title %}What your report shows{% endblock %}
 {% block checks %}
-<div><dt>AI score</dt><dd>How much of your document a detector estimates was written by AI, with the passages it flagged highlighted.</dd></div>
+<div><dt>AI score, sentence by sentence</dt><dd>How much of your document a detector estimates was written by AI, with the exact sentences and phrases it flagged highlighted in your own file.</dd></div>
 <div><dt>Similarity score</dt><dd>How much of your text matches web pages, published work and other papers, with each matching source listed.</dd></div>
 <div><dt>Matches that need fixing</dt><dd>Quotes without quotation marks, paraphrases that stay too close to the source, and ideas with no citation, pointed out so you can fix them.</dd></div>
 <div><dt>What the numbers mean</dt><dd>A short note on which parts of the report matter and which don't, like matches in your reference list or a properly quoted passage.</dd></div>

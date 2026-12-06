@@ -1,6 +1,6 @@
 {% extends "guide.html" %}
 {% block h1 %}Looking for a Chegg alternative for your essays?{% endblock %}
-{% block lede %}Chegg is best known for homework help: textbook solutions, expert answers and automated writing tools. If what you need is a real person reading your own essay and telling you what to fix, that's a different job, and it's ours.{% endblock %}
+{% block lede %}Chegg is best known for homework help: textbook solutions, expert answers and automated writing tools. If what you need is an AI and plagiarism report on your own essay, with the flagged sentences highlighted and plain notes on what to fix, that's a different job, and it's ours.{% endblock %}
 
 {% block body %}
 <section aria-labelledby="compare-title">
@@ -9,7 +9,7 @@
     <thead><tr><th scope="col"><span class="visually-hidden">Question</span></th><th scope="col">Chegg</th><th scope="col">{{ app_name }}</th></tr></thead>
     <tbody>
       <tr><th scope="row">Built for</th><td data-label="Chegg">Homework help, textbook solutions and study tools</td><td data-label="{{ app_name }}">Feedback on writing you've done yourself</td></tr>
-      <tr><th scope="row">Who checks your essay</th><td data-label="Chegg">Automated tools for plagiarism, grammar and citations</td><td data-label="{{ app_name }}">A person who reads every page</td></tr>
+      <tr><th scope="row">Who checks your essay</th><td data-label="Chegg">Automated tools for plagiarism, grammar and citations</td><td data-label="{{ app_name }}">An AI and plagiarism report with every flagged sentence highlighted, plus notes on what to fix</td></tr>
       <tr><th scope="row">What you get back</th><td data-label="Chegg">Automated suggestions and reports</td><td data-label="{{ app_name }}">Short notes on what to fix first, and your file marked up line by line</td></tr>
       <tr><th scope="row">How you pay</th><td data-label="Chegg">Monthly subscription</td><td data-label="{{ app_name }}">Per document, {{ single_price }} a check, or packs. No subscription needed.</td></tr>
     </tbody>
@@ -39,7 +39,7 @@
 </details>
 <details>
   <summary>Do you have a plagiarism checker like Chegg's?</summary>
-  <p>We don't run software scans. A reviewer reads for the citation gaps that lead to accidental plagiarism. See <a href="{{ url_for('seo.citation_check') }}">citation check</a>.</p>
+  <p>Yes. Every check includes a similarity report, and we point out the citation gaps that lead to accidental plagiarism. See <a href="{{ url_for('seo.citation_check') }}">citation check</a>.</p>
 </details>
 <details>
   <summary>How fast is it?</summary>
